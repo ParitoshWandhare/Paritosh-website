@@ -1,26 +1,22 @@
-import { motion } from "framer-motion";
-
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#0A0A0A] py-10 overflow-hidden">
-      {/* Red top bar */}
-      <div className="absolute top-0 left-0 w-24 h-0.5 bg-[#E8002D]" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-[#1A1A1A]" />
+    <footer className="relative py-10 overflow-hidden" style={{ background: "var(--bg-void)", borderTop: "1px solid var(--border-faint)" }}>
+      <div className="absolute top-0 left-0 w-24 h-0.5" style={{ background: "var(--red)" }} />
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 border border-[#E8002D] flex items-center justify-center">
-              <span className="text-xs font-bold text-white" style={{ fontFamily: "'Rajdhani', sans-serif" }}>PW</span>
+            <div className="w-7 h-7 flex items-center justify-center" style={{ border: "1px solid var(--border-mid)" }}>
+              <span style={{ fontFamily: "var(--font-display)", fontSize: "0.7rem", fontWeight: 700, color: "var(--text-primary)" }}>PW</span>
             </div>
-            <p className="text-xs text-[#555] tracking-widest" style={{ fontFamily: "'Share Tech Mono', monospace" }}>
+            <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", color: "var(--text-faint)", letterSpacing: "0.2em" }}>
               PARITOSH WANDHARE // {year}
             </p>
           </div>
 
-          <p className="text-[10px] text-[#333] tracking-[0.2em] text-center" style={{ fontFamily: "'Share Tech Mono', monospace" }}>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.58rem", color: "var(--text-faint)", letterSpacing: "0.25em", textAlign: "center" }}>
             // ENGINEERED FOR PERFORMANCE. BUILT FOR SCALE.
           </p>
 
@@ -31,8 +27,8 @@ export default function Footer() {
               { label: "Email", href: "mailto:paritoshwandhare@gmail.com" },
             ].map(l => (
               <a key={l.label} href={l.href} target="_blank" rel="noreferrer"
-                className="text-[11px] text-[#444] hover:text-[#E8002D] transition-colors tracking-widest uppercase"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}
+                className="interactive-cursor"
+                style={{ fontFamily: "var(--font-condensed)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--text-faint)", textDecoration: "none" }}
               >{l.label}</a>
             ))}
           </div>

@@ -17,6 +17,16 @@ export const skills = {
   Tools: ["Docker", "Git", "GitHub", "BullMQ", "Socket.IO", "Cloudinary"]
 };
 
+// Telemetry-style proficiency values, derived for the new skills visualization.
+// These are presentational only and do not alter any resume content above.
+export const skillTelemetry = [
+  { label: "Node.js",     value: 92 },
+  { label: "React.js",    value: 88 },
+  { label: "MongoDB",     value: 85 },
+  { label: "Docker",      value: 78 },
+  { label: "TypeScript",  value: 82 },
+];
+
 export const projects = [
   {
     id: 1,
@@ -101,10 +111,10 @@ export const projects = [
 export const education = [
   {
     degree: "B.Tech — Information Technology",
-    institution: "Vishwakarma Institute of Information Technology",
+    institution: "BRACT'S Vishwakarma Institute of Information Technology",
     shortName: "VIIT Pune",
     period: "08/2023 – 05/2027 (Expected)",
-    grade: "8.45 CGPA",
+    grade: "8.55 CGPA",
     status: "current"
   },
   {

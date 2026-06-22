@@ -22,68 +22,61 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative py-32 bg-white overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-px bg-[#E0DEDA]" />
-      <div className="grid-bg absolute inset-0 opacity-50" />
-
-      {/* Red accent bottom right */}
+    <section id="contact" className="relative py-32 overflow-hidden" style={{ background: "var(--bg-base)", borderTop: "1px solid var(--border-faint)" }}>
+      <div className="grid-bg absolute inset-0" />
       <div className="absolute bottom-0 right-0 w-80 h-80 pointer-events-none"
         style={{ background: "radial-gradient(circle at 100% 100%, rgba(232,0,45,0.05) 0%, transparent 60%)" }}
       />
-
-      <div className="absolute top-16 right-8 md:right-16 opacity-[0.04] pointer-events-none select-none">
-        <span className="text-[12rem] font-bold text-[#0A0A0A]" style={{ fontFamily: "'Rajdhani', sans-serif" }}>05</span>
-      </div>
+      <div className="section-ghost-num">05</div>
 
       <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-6">
-        <motion.div className="flex items-center gap-4 mb-16"
+        <motion.div className="section-eyebrow"
           initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
         >
-          <div className="h-px w-8 bg-[#E8002D]" />
-          <span className="section-label">Get In Touch</span>
-          <div className="h-px flex-1 bg-[#E0DEDA]" />
+          <div className="eyebrow-line" />
+          <span className="eyebrow-text">Get In Touch</span>
+          <div className="eyebrow-fill" />
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          {/* Left: CTA */}
           <div>
-            <motion.h2 className="text-5xl md:text-6xl font-bold text-[#0A0A0A] leading-tight mb-6" style={{ fontFamily: "'Rajdhani', sans-serif" }}
+            <motion.h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontWeight: 700, color: "var(--text-primary)", lineHeight: 1.0, marginBottom: "1.5rem" }}
               initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1 }}
             >
-              LET'S BUILD<br /><span className="text-[#E8002D]">SOMETHING</span><br />FAST.
+              LET'S BUILD<br /><span style={{ color: "var(--red)" }}>SOMETHING</span><br />FAST.
             </motion.h2>
 
-            <motion.p className="text-[#666660] text-sm leading-relaxed max-w-sm mb-8"
+            <motion.p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.75, maxWidth: 360, marginBottom: "2rem" }}
               initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}
             >
               Open to backend engineering roles, full-stack opportunities, and interesting systems challenges. If you're building something ambitious, let's talk.
             </motion.p>
 
             <motion.a href={`mailto:${personalInfo.email}`}
-              className="inline-block px-10 py-4 bg-[#E8002D] text-white text-sm tracking-widest uppercase font-bold hover:bg-[#B0001F] transition-colors"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              className="btn-primary interactive-cursor"
               initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3 }}
               whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
             >Send Message ↗</motion.a>
           </div>
 
-          {/* Right: Contact cards */}
           <div className="space-y-3">
             {contacts.map((c, i) => (
               <motion.div key={c.key}
-                className="group bg-[#F5F4F0] border border-[#E0DEDA] p-5 flex items-center justify-between hover:border-[#E8002D] transition-all cursor-pointer"
+                className="contact-card interactive-cursor"
                 initial={{ opacity: 0, x: 30 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.2 + i * 0.1 }}
                 onClick={() => c.action ? c.action() : window.open(c.link, "_blank")}
               >
                 <div>
-                  <p className="text-[10px] text-[#E8002D] tracking-widest mb-1" style={{ fontFamily: "'Share Tech Mono', monospace" }}>{c.label}</p>
-                  <p className="text-[#0A0A0A] text-sm font-medium" style={{ fontFamily: "'Rajdhani', sans-serif" }}>{c.value}</p>
+                  <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.58rem", color: "var(--red)", letterSpacing: "0.25em", marginBottom: 4, textTransform: "uppercase" }}>{c.label}</p>
+                  <p style={{ fontFamily: "var(--font-display)", fontSize: "0.9375rem", fontWeight: 600, color: "var(--text-primary)" }}>{c.value}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   {copied === c.key && (
-                    <span className="text-[10px] text-[#E8002D]" style={{ fontFamily: "'Share Tech Mono', monospace" }}>COPIED!</span>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.58rem", color: "var(--red)" }}>COPIED!</span>
                   )}
-                  <div className="w-8 h-8 border border-[#E0DEDA] flex items-center justify-center text-[#AEADA8] group-hover:border-[#E8002D] group-hover:text-[#E8002D] group-hover:bg-[#E8002D]/5 transition-all">
+                  <div className="w-8 h-8 flex items-center justify-center"
+                    style={{ border: "1px solid var(--border-dim)", color: "var(--text-muted)" }}
+                  >
                     {c.action ? "⎘" : "↗"}
                   </div>
                 </div>
